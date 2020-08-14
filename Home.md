@@ -6,11 +6,29 @@ It implements **remote control and automation** for a Jitsi client, and runs as 
 
 The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe) and implements the following features:
 
-* **remote control**: when enabled, allows other jitcnc users to send commands to another jitcnc session
+* **remote control**: when enabled, allows other **jitcnc** users to send commands to another **jitcnc** session
 * **local web requests**: make web requests to a specific web server running on `localhost`
 * **auto-unmute:**: unmutes muted local video/audio after a specific time has elapsed
 * **auto-idle**: mutes local video/audio after a specific time has elapsed with no other participants; this feature optionally sends idle status as a local web request so that additional system action can be taken (e.g. turning screen off, etc)
+* **bubble notifications**: showing latest user chats and status without any need for local user interaction
 * **auto-reconnect**: when kicked or disconnected, the page will attempt to rejoin the room unattended
+
+## usage notes
+
+* to remote control another **jitcnc** instance, that instance must have **allow remote** enabled
+  1. tap/click the **Jit-CnC** title to toggle the remote control panel
+  2. select the name of the client to control - it will be coloured with a green background to indicate it is running a **jitcnc** instance
+  3. tap/click the appropriate command button for that client
+  4. any response from the remote instance will be displayed as a bubble notification
+* to activate **auto-unmute**, the instance must also have **allow remote** enabled
+  * **auto-unmute** will only unmute audio/video if there are other participants in the room
+* to activate **auto-idle**, the instance must also have **allow remote** enabled
+  * **auto-idle** only triggers when there are no other participants in the room for at least the configured amount of seconds; subsequently any user that joins the room will automatically deactivate idle mode
+  * when a new user joins, the amount of time before the audio and video is unmuted is based on the number of seconds configured for **auto-unmute**
+  * `idling` status is also sent to the configured **port number**
+    * for raspberry pi devices running the [localrpc-flask](https://github.com/jitcnc/localrpc-flask) reference server on the same port, this would also toggle the display on/off appropriately
+* **auto-reconnect** only works when **both auto-idle and remote control is enabled**, the amount of time before a reload takes place is based on **auto-idle**
+
 
 ## use cases
 
@@ -23,8 +41,10 @@ all components can be forked and expanded upon to suit requirements...
 
 * **[jitcnc](https://github.com/jitcnc/jitcnc.github.io)**: **the web page is the application** - just [open it a browser](https://jitcnc.github.io/), configure the settings as needed, and you're good to go!
 * [localrpc-flask](https://github.com/jitcnc/localrpc-flask): a reference implementation of a python3 flask-based web-server that can receive requests from the locally-running instance of **jitcnc**. it implements some basic functionality:
+  * binds to `127.0.0.1`, so that only requests from localhost will be entertained for security reasons
   * when **jitcnc** is idling and running on a pi, it shuts down the screen via [vcgencmd](https://www.raspberrypi.org/documentation/raspbian/applications/vcgencmd.md) 
-  * it responds to remote `status` queries from another jitcnc client with system info such as network name, ip, temperature, memory, and so on
+  * it responds to remote `status` queries from another **jitcnc** client with system info such as network name, ip, temperature, memory, and so on
+  * basic inter-platform (windows, linux, mac) compatibility to facilitate easier development
 
 ## tested on
 
