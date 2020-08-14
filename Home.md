@@ -2,7 +2,7 @@
 
 ## features
 
-It implements **client-side remote control and automation** for a Jitsi client, and runs as a **browser page**.
+It implements **remote control and automation** for a Jitsi client, and runs as a **browser page**.
 
 The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe) and implements the following features:
 
