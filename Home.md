@@ -15,6 +15,7 @@ The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/
 
 ## usage notes
 
+* clients/peers do not have to run an instance of **jitcnc**
 * to remote control another **jitcnc** instance, that instance must have **allow remote** enabled
   1. tap/click the **Jit-CnC** title to toggle the remote control panel
   2. select the name of the client to control - it will be coloured with a green background to indicate it is running a **jitcnc** instance
