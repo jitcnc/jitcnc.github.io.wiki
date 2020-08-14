@@ -22,9 +22,9 @@ The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/
   3. tap/click the appropriate command button for that client
   4. any response from the remote instance will be displayed as a bubble notification
 * to activate **auto-unmute**, the instance must also have **allow remote** enabled
-  * **auto-unmute** will only unmute audio/video if there are other participants in the room
+  * **auto-unmute** will only unmute audio/video if there are other participants
 * to activate **auto-idle**, the instance must also have **allow remote** enabled
-  * **auto-idle** only triggers when there are no other participants in the room for at least the configured amount of seconds; subsequently any user that joins the room will automatically deactivate idle mode
+  * **auto-idle** only triggers when there are no other participants for at least the configured amount of seconds; subsequently any user that joins the room will automatically deactivate idle mode
   * when a new user joins, the amount of time before the audio and video is unmuted is based on the number of seconds configured for **auto-unmute**
   * `idling` status is also sent to the configured **port number**
     * for raspberry pi devices running the [localrpc-flask](https://github.com/jitcnc/localrpc-flask) reference server on the same port, this would also toggle the display on/off appropriately
