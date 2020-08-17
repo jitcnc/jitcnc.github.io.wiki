@@ -2,7 +2,7 @@
 
 ## features
 
-It implements **remote control and automation** for a Jitsi client, and runs as a **browser page**.
+It implements **remote control and automation** for a [Jitsi](http://meet.jit.si/) client, and runs as a **browser page**.
 
 The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe) and implements the following features:
 
@@ -13,7 +13,7 @@ The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/
 * **bubble notifications**: showing latest user chats and status without any need for local user interaction
 * **auto-reconnect**: when kicked or disconnected, the page will attempt to rejoin the room unattended
 
-## usage notes
+## usage
 
 * clients/peers do not have to run an instance of **jitcnc**
 * to remote control another **jitcnc** instance, that instance must have **allow remote** enabled
@@ -31,12 +31,33 @@ The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/
 * **auto-reconnect** only works when **both auto-idle and remote control is enabled**, the amount of time before a reload takes place is based on **auto-idle**
 
 
-## use cases
+### use cases
 
 * setting a **"permanent" site-based video conference**, useful due to restricted movement orders (and/or lockdowns) as a result of the on-going (at time of writing) COVID-19 pandemic
 * as a base for a **telepresence robot**, by communicating with a [local web server](https://github.com/jitcnc/localrpc-flask), which then interacts with other local devices such as sensors and servos
 
-## components
+## unattended configuration
+
+the frame can be configured locally via the page itself, or via parameters supplied via url - example:
+
+```
+https://jitcnc.github.io/?roomName=RandomTestRoom&autoUnmuteSeconds=10&acceptRemoteCommands=1
+OR
+https://jitcnc.github.io/#RandomTestRoom?autoUnmuteSeconds=10&acceptRemoteCommands=1
+```
+
+### url parameters
+
+* `roomName`: mandatory `string`, jitsi room to create/join
+* `acceptRemoteCommands`: optional `int`, allow remote control (`1`) or not (`0`)
+* `autoUnmuteSeconds`: optional `int`, wait for N secs before unmuting audio/video, `-1` to disable
+* `idleSeconds`: optional `int`, wait N secs before idling; reloading (on disconnect), `-1` to disable
+* `hideBottomPanel`: optional `int`, initially, show remote control panel (`1`) or hide (`0`)
+* `portNumber`: optional `int`, port of [compatible local rpc server](https://github.com/jitcnc/localrpc-flask), `-1` to disable
+
+## development
+
+### components
 
 all components can be forked and expanded upon to suit requirements...
 
@@ -47,7 +68,7 @@ all components can be forked and expanded upon to suit requirements...
   * it responds to remote `status` queries from another **jitcnc** client with system info such as network name, ip, temperature, memory, and so on
   * basic inter-platform (windows, linux, mac) compatibility to facilitate easier development
 
-## tested on
+### tested on
 
 * chrome 84+ running on windows 10
 * chromium browser on raspberry pi os (aug 2020) on pi4 (4gb) and pi3
