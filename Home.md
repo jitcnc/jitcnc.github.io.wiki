@@ -1,4 +1,4 @@
-**JitCnC** stands for "Jitsi Command-and-Control".
+**JitCnC** stands for **Jitsi Command-and-Control**, pronounced *jit-c-and-c*
 
 ## features
 
@@ -12,6 +12,8 @@ The project is based on the [Jitsi IFrame Api](https://jitsi.github.io/handbook/
 * **auto-idle**: mutes local video/audio after a specific time has elapsed with no other participants; this feature optionally sends idle status as a local web request so that additional system action can be taken (e.g. turning screen off, etc)
 * **bubble notifications**: showing latest user chats and status without any need for local user interaction
 * **auto-reconnect**: when kicked or disconnected, the page will attempt to rejoin the room unattended
+
+**Disclaimer: This project is not affiliated with or endorsed by Jitsi Meet and any entities associated with it.**
 
 ## usage
 
